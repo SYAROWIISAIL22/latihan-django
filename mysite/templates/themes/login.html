@@ -1,0 +1,45 @@
+{% load cms_tags sekizai_tags %} {% load static %}
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Form Login</title>
+    <!-- Template Stylesheet -->
+    <link href="{% static 'assets/css/style.css' %}" rel="stylesheet" />
+    <!-- boostrapt -->
+    <link href="{% static 'assets/css/bootstrap.min.css' %}" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="row min-vh-100 justify-content-center align-items-center">
+        <div class="col-md-8 bg-light p-5 rounded-1 shadow">
+          <h2>Login</h2>
+          <form method="post">
+            {% csrf_token %}
+            <label>Username:</label>
+            <input
+              class="form-control"
+              placeholder="username"
+              type="text"
+              name="username"
+            /><br /><br />
+            <label>Password:</label>
+            <input
+              class="form-control"
+              type="password"
+              name="password"
+              placeholder="password"
+            /><br /><br />
+
+            <button class="btn btn-primary" type="submit">Login</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- boostrapt -->
+    <script src="{% static 'assets/js/bootstrap.bundle.min.js' %}"></script>
+    <!-- Template Javascript -->
+    <script src="{% static 'assets/js/main.js' %}"></script>
+  </body>
+</html>
